@@ -8,6 +8,7 @@ package id.ac.uniska.pbo2.washup.model;
  *
  * @author User
  */
-public class Peran {
-    
+/** Peran pengguna aplikasi. */
+public enum Peran {
+    KASIR, PEMILIK
 }
