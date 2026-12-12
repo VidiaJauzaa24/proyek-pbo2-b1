@@ -158,7 +158,7 @@ public class PelangganDaoJdbc implements PelangganDao {
 
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new DataAksesException(
-                    "Pelanggan tidak dapat dihapus karena masih digunakan.", e);
+                    "Pelanggan tidak dapat dihapus karena sudah memiliki pesanan.", e);
         } catch (SQLException e) {
             throw new DataAksesException("Gagal menghapus pelanggan.", e);
         }
