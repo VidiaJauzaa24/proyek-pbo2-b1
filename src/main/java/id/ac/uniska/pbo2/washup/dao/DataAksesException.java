@@ -1,13 +1,16 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package id.ac.uniska.pbo2.washup.dao;
 
 /**
- *
- * @author User
+ * Exception untuk kegagalan akses database.
  */
-public class DataAksesException {
-    
+public class DataAksesException extends RuntimeException {
+
+    public DataAksesException(String pesan) {
+        super(pesan);
+    }
+
+    public DataAksesException(String pesan, Throwable penyebab) {
+        super(pesan, penyebab);
+    }
 }
