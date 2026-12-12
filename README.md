@@ -9,42 +9,42 @@ adalah Kasir dan Pemilik.
 
 ## Anggota
 
-| No | Nama | NPM | Peran | Bagian yang dikerjakan (Checkpoint 2) |
-|----|------|-----|-------|----------------------------------------|
-| 1 | Vidia Jauzaa Shadidah | 2410010473 | Ketua | Kerangka proyek, model, class diagram, perakitan, dokumen |
-| 2 | Azahari Faisal | 2410010565 | Anggota | View dan controller (halaman Pelanggan) |
-| 3 | Daffa Surya Atmaja | 2410010334 | Anggota | DAO (interface dan versi memori) |
-| 4 | Fahrizal Pratama | 2410010545 | Anggota | Rancangan database |
+|No|Nama|NPM|Peran|
+|-|-|-|-|
+|1|Vidia Jauzaa Shadidah|2410010473|Ketua|
+|2|Azahari Faisal|2410010565|Anggota|
+|3|Daffa Surya Atmaja|2410010334|Anggota|
+|4|Fahrizal Pratama|2410010545|Anggota|
 
 ## Teknologi
-- Java 21, Maven, Apache NetBeans
-- Java Swing dengan FlatLaf 3.5.4
-- Pola MVC dengan DAO (penyimpanan sementara di memori)
 
-## Status Proyek
-Checkpoint 2 (Class Diagram dan Kerangka Proyek):
-- Class diagram domain dan class diagram lapisan (folder docs/diagram)
-- Kerangka proyek Maven dengan paket model, dao, dao.memori, controller, dan view
-- Halaman Pelanggan yang berjalan: lihat, cari, tambah, ubah, dan hapus
-- Rancangan database (database/washup.sql)
+* JDK 21
+* Apache NetBeans
+* Laragon (MySQL 8) dan HeidiSQL
 
-Data pada Checkpoint 2 disimpan di memori, jadi hilang saat aplikasi ditutup.
-Penyimpanan ke database MySQL dikerjakan pada checkpoint berikutnya.
+## Fitur saat ini
+
+\- Data master Pelanggan dan Layanan: tampil, cari, tambah, ubah, dan hapus.
+
+\- Data tersimpan di database MySQL melalui DAO JDBC (PreparedStatement).
 
 ## Cara Menjalankan
-1. Buka proyek di Apache NetBeans (JDK 21).
-2. Klik kanan proyek > Clean and Build.
-3. Klik kanan file AplikasiWashUp.java > Run File.
 
-## Struktur Folder
-- src/main/java/id/ac/uniska/pbo2/washup : kode program
-  (model, dao, dao/memori, controller, view)
-- database : skema database (washup.sql)
-- docs : dokumen kebutuhan dan desain, draf, dan diagram
+1. Buka Laragon, klik \*\*Start All\*\* sampai MySQL aktif.
+2. Buka HeidiSQL dari Laragon, pilih \*\*File > Load SQL file\*\*, pilih
+3. database/washup.sql, tekan \*\*F9\*\*, lalu \*\*F5\*\*. Skrip ini membuat database
+4. washup beserta data contoh.
+5. Salin config.example.properties menjadi config.properties di folder yang sama,
+6. lalu sesuaikan db.user dan db.password dengan MySQL di komputer Anda.
+7. File config.properties tidak diunggah ke GitHub.
+8. Buka proyek di Apache NetBeans (JDK 21), klik kanan proyek > Clean and Build.
+9. Jalankan kelas AplikasiWashUp.
 
 ## Deklarasi Penggunaan AI
+
 Kelompok kami menggunakan AI (Claude) sebagai alat bantu pada proyek ini,
 yaitu untuk memberi ide dan masukan, menjelaskan konsep (UML, MVC, DAO, Git),
 menyusun pembagian tugas dan langkah kerja.
 Seluruh hasilnya kami baca, jalankan, uji, dan sesuaikan sendiri. Keputusan
 rancangan dan pembagian kerja ditentukan oleh kelompok.
+
