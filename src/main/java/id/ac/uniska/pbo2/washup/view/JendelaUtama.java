@@ -8,19 +8,30 @@ package id.ac.uniska.pbo2.washup.view;
  *
  * @author User
  */
-public class JendelaPelanggan extends javax.swing.JFrame {
+public class JendelaUtama extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JendelaPelanggan.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JendelaUtama.class.getName());
 
     /**
-     * Creates new form JendelaPelanggan
+     * Creates new form JendelaUtama
      */
-        /** Membuat jendela baru dengan judul tertentu. */
-    public JendelaPelanggan(String judul) {
+    public JendelaUtama(String judul) {
         initComponents();
         setTitle(judul);
-        setSize(900, 520);
+        tabPane.setTitleAt(0, "Pelanggan");
+        tabPane.setTitleAt(1, "Layanan");
+        setSize(960, 560);
         setLocationRelativeTo(null);
+    }
+    
+     /** Panel pelanggan, dipakai PelangganController untuk memasang listener. */
+    public PanelPelanggan getPelangganPanel() {
+        return pelangganPanel;
+    }
+
+    /** Panel layanan, dipakai LayananController untuk memasang listener. */
+    public PanelLayanan getLayananPanel() {
+        return layananPanel;
     }
 
 
@@ -33,10 +44,16 @@ public class JendelaPelanggan extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        tabPane = new javax.swing.JTabbedPane();
         pelangganPanel = new id.ac.uniska.pbo2.washup.view.PanelPelanggan();
+        layananPanel = new id.ac.uniska.pbo2.washup.view.PanelLayanan();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().add(pelangganPanel, java.awt.BorderLayout.CENTER);
+
+        tabPane.addTab("Pelanggan", pelangganPanel);
+        tabPane.addTab("Layanan", layananPanel);
+
+        getContentPane().add(tabPane, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -44,13 +61,11 @@ public class JendelaPelanggan extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-        /** Panel pelanggan di dalam jendela, dipakai PelangganController untuk memasang listener. */
-    public PanelPelanggan getPelangganPanel() {
-        return pelangganPanel;
-    }
-
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private id.ac.uniska.pbo2.washup.view.PanelLayanan layananPanel;
     private id.ac.uniska.pbo2.washup.view.PanelPelanggan pelangganPanel;
+    private javax.swing.JTabbedPane tabPane;
     // End of variables declaration//GEN-END:variables
 }

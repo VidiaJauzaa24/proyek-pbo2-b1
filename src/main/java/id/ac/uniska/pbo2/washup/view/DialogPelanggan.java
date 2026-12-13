@@ -139,8 +139,8 @@ public DialogPelanggan(Window pemilik, String judul, Pelanggan awal) {
     String noHp = noHpField.getText().trim();
     String alamat = alamatField.getText().trim();
 
-    if (nama.isEmpty()) {
-        tandai(namaField, "Nama wajib diisi");
+    if (nama.isEmpty() || nama.length() > 100) {
+        tandai(namaField, "Nama wajib diisi, maksimal 100 karakter");
         return;
     }
 
@@ -150,8 +150,8 @@ public DialogPelanggan(Window pemilik, String judul, Pelanggan awal) {
         return;
     }
 
-    if (alamat.isEmpty()) {
-        tandai(alamatField, "Alamat wajib diisi");
+    if (alamat.isEmpty() || alamat.length() > 200) {
+        tandai(alamatField, "Alamat wajib diisi, maksimal 200 karakter");
         return;
     }
 

@@ -139,7 +139,7 @@ public class LayananDaoJdbc implements LayananDao {
             ps.executeUpdate();
 
         } catch (SQLIntegrityConstraintViolationException e) {
-            throw new DataAksesException("Layanan tidak dapat dihapus karena masih digunakan.", e);
+            throw new DataAksesException("Layanan tidak dapat dihapus karena sudah dipakai pesanan.", e);
         } catch (SQLException e) {
             throw new DataAksesException("Gagal menghapus layanan.", e);
         }
