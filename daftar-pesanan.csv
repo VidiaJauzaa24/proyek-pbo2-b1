@@ -1,0 +1,10 @@
+﻿Nomor;Pelanggan;Layanan;Berat (kg);Total (Rp);Tgl Masuk;Estimasi;Status
+WU-20261201-001;Siti Rahma;Cuci Setrika;3,50;28000;01/12/2026;04/12/2026;Diambil
+WU-20261203-001;Budi Santoso;Cuci Kering;5,00;30000;03/12/2026;05/12/2026;Selesai
+WU-20261207-001;Rina Marlina;Cuci Express;2,00;24000;07/12/2026;08/12/2026;Diproses
+WU-20261208-001;Ahmad Fauzi;Cuci Kering;4,00;24000;08/12/2026;10/12/2026;Diambil
+WU-20261209-001;Dewi Lestari;Cuci Setrika;6,00;48000;09/12/2026;12/12/2026;Diambil
+WU-20261210-001;Rizky Pratama;Setrika Saja;3,00;15000;10/12/2026;11/12/2026;Diambil
+WU-20261210-002;Siti Rahma;Cuci Selimut;2,50;37500;10/12/2026;14/12/2026;Diproses
+WU-20261211-001;Rina Marlina;Cuci Setrika;4,50;36000;11/12/2026;14/12/2026;Diterima
+WU-20261212-001;Budi Santoso;Cuci Express;1,50;18000;12/12/2026;13/12/2026;Selesai
