@@ -75,3 +75,19 @@ INSERT INTO pesanan (nomor, id_pelanggan, id_layanan, berat_kg, total_biaya,
 
 INSERT INTO pembayaran (id_pesanan, jumlah_bayar, tanggal_bayar) VALUES
     (1, 28000, '2026-12-04');
+
+-- Data contoh tambahan Checkpoint 4 (untuk laporan)
+INSERT INTO pesanan (nomor, id_pelanggan, id_layanan, berat_kg, total_biaya,
+                     tanggal_masuk, estimasi_selesai, status) VALUES
+    ('WU-20261208-001', 4, 1, 4.00, 24000, '2026-12-08', '2026-12-10', 'DIAMBIL'),
+    ('WU-20261209-001', 5, 2, 6.00, 48000, '2026-12-09', '2026-12-12', 'DIAMBIL'),
+    ('WU-20261210-001', 6, 3, 3.00, 15000, '2026-12-10', '2026-12-11', 'DIAMBIL'),
+    ('WU-20261210-002', 1, 5, 2.50, 37500, '2026-12-10', '2026-12-14', 'DIPROSES'),
+    ('WU-20261211-001', 3, 2, 4.50, 36000, '2026-12-11', '2026-12-14', 'DITERIMA'),
+    ('WU-20261212-001', 2, 4, 1.50, 18000, '2026-12-12', '2026-12-13', 'SELESAI');
+
+-- Pesanan nomor 4, 5, dan 6 sudah diambil dan dibayar
+INSERT INTO pembayaran (id_pesanan, jumlah_bayar, tanggal_bayar) VALUES
+    (4, 25000, '2026-12-10'),
+    (5, 50000, '2026-12-12'),
+    (6, 15000, '2026-12-11');
