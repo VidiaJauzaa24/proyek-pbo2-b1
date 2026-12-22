@@ -8,12 +8,14 @@ import id.ac.uniska.pbo2.washup.model.StatusPesanan;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 import java.util.Locale;
 
 /** Format tampilan: tanggal dd/MM/yyyy, rupiah Rp28.000, berat 3,50, dan nama status. */
 public final class Format {
 
-    private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+    private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
     private static final Locale INDONESIA = Locale.forLanguageTag("id-ID");
 
     private Format() {
