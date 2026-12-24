@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package id.ac.uniska.pbo2.washup.view;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JPanel;
+
 
 /**
  *
@@ -15,14 +19,36 @@ public class JendelaUtama extends javax.swing.JFrame {
     /**
      * Creates new form JendelaUtama
      */
+    // Aksi yang dijalankan saat sebuah tab dibuka; urutannya sama dengan urutan tab
+private final List<Runnable> aksiSaatDibuka = new ArrayList<>();
+
+    /** Membuat jendela utama dengan judul tertentu. */
     public JendelaUtama(String judul) {
         initComponents();
         setTitle(judul);
         tabPane.setTitleAt(0, "Pelanggan");
         tabPane.setTitleAt(1, "Layanan");
-        setSize(960, 560);
+
+        // Tab Pelanggan dan Layanan tidak butuh aksi saat dibuka
+        aksiSaatDibuka.add(() -> { });
+        aksiSaatDibuka.add(() -> { });
+        tabPane.addChangeListener(e -> {
+            int tab = tabPane.getSelectedIndex();
+            if (tab >= 0 && tab < aksiSaatDibuka.size()) {
+                aksiSaatDibuka.get(tab).run();
+            }
+        });
+
+        setSize(1000, 600);
         setLocationRelativeTo(null);
     }
+
+    /** Menambah tab baru di sebelah kanan. saatDibuka dijalankan setiap tab ini dipilih. */
+    public void tambahHalaman(String judul, JPanel panel, Runnable saatDibuka) {
+        tabPane.addTab(judul, panel);
+        aksiSaatDibuka.add(saatDibuka);
+    }
+
     
      /** Panel pelanggan, dipakai PelangganController untuk memasang listener. */
     public PanelPelanggan getPelangganPanel() {

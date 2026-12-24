@@ -22,11 +22,14 @@ adalah Kasir dan Pemilik.
 * Apache NetBeans
 * Laragon (MySQL 8) dan HeidiSQL
 
-## Fitur saat ini
-
-\- Data master Pelanggan dan Layanan: tampil, cari, tambah, ubah, dan hapus.
-
-\- Data tersimpan di database MySQL melalui DAO JDBC (PreparedStatement).
+## Fitur Saat Ini
+- Data master Pelanggan dan Layanan: tampil, cari, tambah, ubah, dan hapus.
+- Pesanan: mencatat pesanan (total biaya dan estimasi selesai dihitung otomatis),
+  memajukan status, serta pengambilan dengan pembayaran tunai dan kembalian.
+- Laporan daftar pesanan (penyaring tanggal dan status) dan laporan pendapatan
+  per layanan, dapat diekspor ke CSV atau dicetak.
+- Data tersimpan di database MySQL melalui DAO JDBC (PreparedStatement). Aturan
+  bisnis ada di PesananService dan diuji dengan JUnit.
 
 ## Cara Menjalankan
 
@@ -47,4 +50,8 @@ yaitu untuk memberi ide dan masukan, menjelaskan konsep (UML, MVC, DAO, Git),
 menyusun pembagian tugas dan langkah kerja.
 Seluruh hasilnya kami baca, jalankan, uji, dan sesuaikan sendiri. Keputusan
 rancangan dan pembagian kerja ditentukan oleh kelompok.
+
+## Menjalankan Unit Test
+Di Apache NetBeans, klik kanan proyek lalu pilih **Test**. Test memakai DAO di
+memori sehingga tidak membutuhkan MySQL.
 
