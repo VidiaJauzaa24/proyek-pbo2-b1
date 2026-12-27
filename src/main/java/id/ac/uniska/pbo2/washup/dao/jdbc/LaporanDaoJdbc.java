@@ -19,8 +19,8 @@ import java.util.List;
 public class LaporanDaoJdbc implements LaporanDao {
 
     private static final String SELECT = """
-            SELECT ps.id, ps.nomor, p.nama AS nama_pelanggan, l.nama AS nama_layanan,
-                   ps.berat_kg, ps.total_biaya, ps.tanggal_masuk, ps.estimasi_selesai, ps.status
+                        SELECT ps.id, ps.nomor, p.nama AS nama_pelanggan, p.no_hp AS no_hp_pelanggan,
+                               l.nama AS nama_layanan,
             FROM pesanan ps
             JOIN pelanggan p ON p.id = ps.id_pelanggan
             JOIN layanan l ON l.id = ps.id_layanan
@@ -94,7 +94,8 @@ public class LaporanDaoJdbc implements LaporanDao {
         List<BarisLaporan> hasil = new ArrayList<>();
         while (rs.next()) {
             hasil.add(new BarisLaporan(rs.getInt("id"), rs.getString("nomor"),
-                    rs.getString("nama_pelanggan"), rs.getString("nama_layanan"),
+                    rs.getString("nama_pelanggan"), rs.getString("no_hp_pelanggan"),
+                    rs.getString("nama_layanan"),
                     rs.getBigDecimal("berat_kg").doubleValue(), rs.getLong("total_biaya"),
                     rs.getObject("tanggal_masuk", LocalDate.class),
                     rs.getObject("estimasi_selesai", LocalDate.class),
