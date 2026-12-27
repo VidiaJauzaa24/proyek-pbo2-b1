@@ -17,14 +17,15 @@ import java.util.List;
 
 /** Implementasi LaporanDao dengan MySQL. Seluruh kueri laporan berada di kelas ini. */
 public class LaporanDaoJdbc implements LaporanDao {
-
-    private static final String SELECT = """
-                        SELECT ps.id, ps.nomor, p.nama AS nama_pelanggan, p.no_hp AS no_hp_pelanggan,
-                               l.nama AS nama_layanan,
+        private static final String SELECT = """
+            SELECT ps.id, ps.nomor, p.nama AS nama_pelanggan, p.no_hp AS no_hp_pelanggan,
+                   l.nama AS nama_layanan, ps.berat_kg, ps.total_biaya,
+                   ps.tanggal_masuk, ps.estimasi_selesai, ps.status
             FROM pesanan ps
             JOIN pelanggan p ON p.id = ps.id_pelanggan
             JOIN layanan l ON l.id = ps.id_layanan
             """;
+
 
     @Override
     public List<BarisLaporan> pesananAktif() {
