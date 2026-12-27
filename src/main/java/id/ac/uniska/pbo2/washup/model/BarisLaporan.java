@@ -7,8 +7,8 @@ package id.ac.uniska.pbo2.washup.model;
 import java.time.LocalDate;
 
 /** Satu baris laporan pesanan (hasil JOIN pesanan, pelanggan, dan layanan). */
-public record BarisLaporan(int idPesanan, String nomor, String namaPelanggan, String namaLayanan,
-        double beratKg, long totalBiaya, LocalDate tanggalMasuk, LocalDate estimasiSelesai,
-        StatusPesanan status) {
+public record BarisLaporan(int idPesanan, String nomor, String namaPelanggan, String noHp,
+        String namaLayanan, double beratKg, long totalBiaya, LocalDate tanggalMasuk,
+        LocalDate estimasiSelesai, StatusPesanan status) {
 }
 

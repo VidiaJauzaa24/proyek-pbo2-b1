@@ -38,7 +38,7 @@ private final List<Runnable> aksiSaatDibuka = new ArrayList<>();
                 aksiSaatDibuka.get(tab).run();
             }
         });
-
+        
         setSize(1000, 600);
         setLocationRelativeTo(null);
     }
